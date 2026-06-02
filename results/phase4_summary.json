@@ -1,0 +1,188 @@
+{
+  "hybrid_selection": {
+    "S_opt": [
+      "det_qews",
+      "dqews_5",
+      "tt_qews",
+      "rsi_14",
+      "qews"
+    ],
+    "n_features": 5,
+    "tau_init": 0.3,
+    "tau_final": 0.3,
+    "proxy_top3": [
+      [
+        0.5525966679719582,
+        [
+          "det_qews",
+          "dqews_5",
+          "tt_qews",
+          "rsi_14",
+          "qews"
+        ]
+      ],
+      [
+        0.5515199482868962,
+        [
+          "dqews_5",
+          "tt_qews",
+          "rsi_14",
+          "eri"
+        ]
+      ],
+      [
+        0.5514351621093038,
+        [
+          "dqews_5",
+          "tt_qews",
+          "rsi_14",
+          "rho_lambda_2"
+        ]
+      ]
+    ],
+    "qrc_top3": [
+      [
+        0.6917808219178082,
+        [
+          "det_qews",
+          "dqews_5",
+          "tt_qews",
+          "rsi_14",
+          "eri"
+        ],
+        0.3
+      ],
+      [
+        0.689041095890411,
+        [
+          "det_qews",
+          "dqews_5",
+          "tt_qews",
+          "rsi_14",
+          "qews"
+        ],
+        0.3
+      ],
+      [
+        0.6876712328767123,
+        [
+          "det_qews",
+          "dqews_5",
+          "tt_qews",
+          "rsi_14",
+          "rho_lambda_2"
+        ],
+        0.3
+      ]
+    ]
+  },
+  "cp_proxy": {
+    "spearman_rho": 0.24316221747202585,
+    "s_opt_in_top20": true
+  },
+  "architecture": {
+    "n1": 5,
+    "n2": 3,
+    "n_total": 8,
+    "tau": 0.3,
+    "v": 1.0,
+    "k": 3,
+    "s": 1,
+    "dim_reservoir": 109
+  },
+  "classification": {
+    "qrc_auc_val": 0.5268181818181819,
+    "qrc_auc_test": 0.5124378109452736,
+    "ngrc_auc_val": 0.6195783132530122,
+    "ngrc_auc_test": 0.7657764589515331,
+    "qrc_beats_ngrc": false
+  },
+  "regression": {
+    "1": {
+      "qrc_mse_val": 0.0001615774036586594,
+      "ngrc_mse_val": 0.0001206147956682245,
+      "dm_stat": -2.7446187742396573,
+      "dm_pvalue": 0.006372333138751676
+    },
+    "5": {
+      "qrc_mse_val": 0.0009151634534544213,
+      "ngrc_mse_val": 0.0006556624584606438,
+      "dm_stat": -3.8120286149046323,
+      "dm_pvalue": 0.00016328988446654636
+    },
+    "10": {
+      "qrc_mse_val": 0.0018200936576570344,
+      "ngrc_mse_val": 0.0013744089957148193,
+      "dm_stat": -3.242807338080475,
+      "dm_pvalue": 0.0013012362953389645
+    }
+  },
+  "stability": {
+    "mean_auc": 0.5152121212121212,
+    "cv_auc": 0.07952858267513754,
+    "ok": true
+  },
+  "lead_time": {
+    "theta_qrc": 0.904760406460757,
+    "theta_ngrc": 0.014851101646086686,
+    "qrc_val": {
+      "mean_lead_time": 15.5,
+      "median_lead_time": 15.5,
+      "std_lead_time": 2.5,
+      "n_events_detected": 2,
+      "n_events_total": 4,
+      "event_recall": 0.5
+    },
+    "qrc_test": {
+      "mean_lead_time": 18.0,
+      "median_lead_time": 18.0,
+      "std_lead_time": 0.0,
+      "n_events_detected": 1,
+      "n_events_total": 3,
+      "event_recall": 0.3333333333333333
+    },
+    "ngrc_test": {
+      "mean_lead_time": 17.0,
+      "median_lead_time": 17.0,
+      "std_lead_time": 1.0,
+      "n_events_detected": 2,
+      "n_events_total": 3,
+      "event_recall": 0.6666666666666666
+    },
+    "cp54_ok": true
+  },
+  "direction": {
+    "feature": "dqews_5",
+    "qrc_test": {
+      "direction_feature": "dqews_5",
+      "n_tp_with_direction": 1,
+      "n_correct_direction": 0,
+      "precision_direction": 0.0,
+      "pct_bullish_tp": 1.0
+    },
+    "ngrc_test": {
+      "direction_feature": "dqews_5",
+      "n_tp_with_direction": 2,
+      "n_correct_direction": 0,
+      "precision_direction": 0.0,
+      "pct_bullish_tp": 1.0
+    },
+    "cp57_ok": false
+  },
+  "criteria_met": {
+    "cp40_s_opt_found": true,
+    "cp44_qrc_beats_ngrc": false,
+    "cp46_dm_significant": true,
+    "cp47_stable_cv_lt_20": true,
+    "cp54_lead_time_ge8": true,
+    "cp57_direction_prec_60": false
+  },
+  "walk_forward": {
+    "mean_auc": 0.617328811369509,
+    "fold_aucs": [
+      0.7479166666666667,
+      0.39166666666666666,
+      0.7124031007751938
+    ]
+  }
+}

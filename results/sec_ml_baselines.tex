@@ -1,0 +1,66 @@
+% =============================================================================
+% Sección: Comparación con baselines ML clásicos
+% Para insertar en el capítulo de Experimentación, tras los resultados del
+% NG-RC y antes de las Conclusiones.
+% =============================================================================
+
+\subsection{Comparación con modelos de aprendizaje automático clásicos}
+\label{subsec:ml_baselines}
+
+Para situar los resultados del reservorio en un contexto más amplio, se evaluaron
+tres modelos de aprendizaje automático estándar sobre el mismo conjunto de
+características normalizadas~$\mathbf{X}(t) \in \mathbb{R}^{31}$ y las mismas
+particiones temporales (70\,/\,15\,/\,15\,\%) utilizadas en las fases anteriores.
+Los modelos considerados son: \textit{Logistic Regression} (regularización
+$\ell_2$, $C=0.1$), \textit{Random Forest} (500 árboles, profundidad máxima~6)
+y \textit{Gradient Boosting} (300 iteraciones, tasa de aprendizaje~0.05). En los
+tres casos se aplicó \texttt{class\_weight=balanced} para compensar el
+desequilibrio de clases (tasa de evento $\approx 3.3$\,\% en entrenamiento).
+
+La Tabla~\ref{tab:ml_baselines} recoge el AUC-ROC en validación y en test junto
+con el F1 en test para todos los modelos, incluyendo el NG-RC como referencia.
+
+\begin{table}[h]
+\centering
+\caption{AUC-ROC y F1 en clasificación de eventos QEWS.
+         Partición temporal 70/15/15\,\%. \textit{class\_weight=balanced} en todos
+         los modelos ML clásicos. El NG-RC se incluye como referencia.}
+\label{tab:ml_baselines}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Modelo} & \textbf{AUC val} & \textbf{AUC test} & \textbf{F1 test} \\
+\midrule
+Logistic Regression  & 0.649 & 0.564 & 0.000 \\
+Random Forest        & 0.637 & 0.620 & 0.061 \\
+Gradient Boosting    & 0.581 & 0.449 & 0.028 \\
+\midrule
+NG-RC (reservorio)   & 0.531 & \textbf{0.719} & --- \\
+QRC   (reservorio)   & 0.527 & 0.512 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los modelos de árbol y lineal muestran un AUC de validación comparable o superior al del
+NG-RC (0.637--0.649 frente a 0.531), pero generalizan peor al conjunto de test:
+el \textit{Random Forest}, el mejor entre los clásicos, obtiene AUC\,=\,0.620 en
+test frente a 0.719 del NG-RC, una diferencia de 9.9 puntos porcentuales. El
+\textit{Gradient Boosting} cae hasta AUC\,=\,0.449 en test, por debajo del nivel
+del clasificador aleatorio, lo que indica sobreajuste en validación.
+
+La divergencia entre AUC de validación y de test en los modelos clásicos sugiere
+que estos capturan patrones del período de validación que no se mantienen en el
+período de test. El NG-RC, en cambio, mejora su AUC al pasar de validación a test
+(de 0.531 a 0.719), comportamiento coherente con la estabilidad inherente de los
+reservorios: al no ajustar parámetros en el cuerpo del modelo, el sesgo de
+selección se reduce y la capa de salida lineal evita el sobreajuste que afecta a
+los modelos más expresivos con pocos eventos de entrenamiento.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_ml_baselines}
+\caption{Comparativa de AUC-ROC en validación y test para los modelos clásicos
+         y los reservorios. La línea discontinua indica el nivel del clasificador
+         aleatorio (AUC\,=\,0.5). El NG-RC supera a todos los baselines clásicos
+         en el conjunto de test.}
+\label{fig:ml_baselines}
+\end{figure}

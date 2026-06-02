@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Ablation study: AUC en test por configuración de features y modelo. CI 95\% por bootstrap (1000 muestras).}
+\label{tab:ablation}
+\begin{tabular}{llccc}
+\toprule
+Modelo & Configuración & Features & AUC test & CI 95\% \\
+\midrule
+NG-RC & Clásico (A+B+C) & 16 & 0.414 & [0.315, 0.506] \\
+ & QNA (D) & 7 & 0.543 & [0.420, 0.663] \\
+ & QNA+ (D+F) & 15 & 0.689 & [0.512, 0.844] \\
+ & Full (A+B+C+D+F) & 31 & 0.719 & [0.603, 0.825] \\
+\midrule
+QRC & Clásico (A+B+C) & 5 & 0.625 & [0.478, 0.756] \\
+ & QNA (D) & 5 & 0.657 & [0.549, 0.764] \\
+ & QNA+ (D+F) & 5 & 0.336 & [0.202, 0.471] \\
+ & Full (A+B+C+D+F) & 5 & 0.529 & [0.365, 0.703] \\
+\midrule
+\bottomrule
+\end{tabular}
+\end{table}

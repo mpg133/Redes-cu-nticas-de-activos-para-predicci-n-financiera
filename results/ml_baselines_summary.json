@@ -1,0 +1,46 @@
+{
+  "ml_baselines": {
+    "Logistic Regression": {
+      "auc_val": 0.6487,
+      "auc_test": 0.5644,
+      "f1_val": 0.2407,
+      "f1_test": 0.0,
+      "theta": 0.5641
+    },
+    "Random Forest": {
+      "auc_val": 0.6369,
+      "auc_test": 0.6198,
+      "f1_val": 0.266,
+      "f1_test": 0.061,
+      "theta": 0.0349
+    },
+    "Gradient Boosting": {
+      "auc_val": 0.5809,
+      "auc_test": 0.449,
+      "f1_val": 0.2553,
+      "f1_test": 0.028,
+      "theta": 0.0001
+    }
+  },
+  "reservoir_reference": {
+    "NG-RC": {
+      "auc_val": 0.6196,
+      "auc_test": 0.7658,
+      "f1_val": 0.1818,
+      "f1_test": 0.1493
+    },
+    "QRC": {
+      "auc_val": 0.5268,
+      "auc_test": 0.5124,
+      "f1_val": null,
+      "f1_test": null
+    }
+  },
+  "data": {
+    "n_train": 1209,
+    "n_val": 259,
+    "n_test": 258,
+    "event_rate_train": 0.0331,
+    "n_features": 31
+  }
+}

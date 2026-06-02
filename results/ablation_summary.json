@@ -1,0 +1,180 @@
+{
+  "results": {
+    "ngrc": {
+      "classical": {
+        "auc_val": 0.7906626506024097,
+        "auc_test": 0.4138476755687438,
+        "ci_lo": 0.31470297992350044,
+        "ci_hi": 0.505707386429466,
+        "alpha": 100000.0,
+        "n_features": 16
+      },
+      "qna": {
+        "auc_val": 0.8055722891566266,
+        "auc_test": 0.5428288822947577,
+        "ci_lo": 0.4204353278894615,
+        "ci_hi": 0.6631256181998022,
+        "alpha": 100000.0,
+        "n_features": 7
+      },
+      "qna_plus": {
+        "auc_val": 0.520933734939759,
+        "auc_test": 0.6892185954500495,
+        "ci_lo": 0.5121406109002613,
+        "ci_hi": 0.843737223870755,
+        "alpha": 0.01,
+        "n_features": 15
+      },
+      "full": {
+        "auc_val": 0.5305722891566265,
+        "auc_test": 0.7194856577645895,
+        "ci_lo": 0.6028122205540328,
+        "ci_hi": 0.8248682797074018,
+        "alpha": 100000.0,
+        "n_features": 31
+      }
+    },
+    "qrc": {
+      "classical": {
+        "auc_val": 0.4204819277108434,
+        "auc_test": 0.6245301681503461,
+        "ci_lo": 0.4778759049947442,
+        "ci_hi": 0.756350380388842,
+        "C": 100.0,
+        "n_features": 5,
+        "selected_cols": [
+          "r_21",
+          "rsi_14",
+          "macd",
+          "vol_5",
+          "r_5"
+        ],
+        "dim_reservoir": 109
+      },
+      "qna": {
+        "auc_val": 0.41746987951807224,
+        "auc_test": 0.6565776458951533,
+        "ci_lo": 0.5489043885682772,
+        "ci_hi": 0.7643761029793418,
+        "C": 0.001,
+        "n_features": 5,
+        "selected_cols": [
+          "dqews_5",
+          "qews",
+          "rho_lambda_2",
+          "rho_lambda_1",
+          "eri"
+        ],
+        "dim_reservoir": 109
+      },
+      "qna_plus": {
+        "auc_val": 0.4405120481927712,
+        "auc_test": 0.3359050445103858,
+        "ci_lo": 0.2020610843046051,
+        "ci_hi": 0.47095291047912574,
+        "C": 1.0,
+        "n_features": 5,
+        "selected_cols": [
+          "lam_qews",
+          "det_qews",
+          "dqews_5",
+          "tt_ret",
+          "tt_qews"
+        ],
+        "dim_reservoir": 109
+      },
+      "full": {
+        "auc_val": 0.5734939759036144,
+        "auc_test": 0.5289812067260138,
+        "ci_lo": 0.3645715504898894,
+        "ci_hi": 0.7032985239154479,
+        "C": 10.0,
+        "n_features": 5,
+        "selected_cols": [
+          "lam_qews",
+          "det_qews",
+          "dqews_5",
+          "tt_ret",
+          "r_21"
+        ],
+        "dim_reservoir": 109
+      }
+    }
+  },
+  "perm_tests": {
+    "ngrc": [
+      {
+        "pair": "qna_vs_classical",
+        "hypothesis": "QNA captura algo que cl\u00e1sico no tiene",
+        "delta_auc": 0.12898120672601388,
+        "p_value": 0.177,
+        "significant_05": false
+      },
+      {
+        "pair": "qna_plus_vs_qna",
+        "hypothesis": "RQA amplifica la se\u00f1al cu\u00e1ntica",
+        "delta_auc": 0.1463897131552918,
+        "p_value": 0.072,
+        "significant_05": false
+      },
+      {
+        "pair": "qna_plus_vs_classical",
+        "hypothesis": "QNA+RQA > cl\u00e1sico puro",
+        "delta_auc": 0.2753709198813057,
+        "p_value": 0.024,
+        "significant_05": true
+      },
+      {
+        "pair": "full_vs_classical",
+        "hypothesis": "Sistema completo > baseline",
+        "delta_auc": 0.3056379821958457,
+        "p_value": 0.014,
+        "significant_05": true
+      }
+    ],
+    "qrc": [
+      {
+        "pair": "qna_vs_classical",
+        "hypothesis": "QNA captura algo que cl\u00e1sico no tiene",
+        "delta_auc": 0.03204747774480721,
+        "p_value": 0.809,
+        "significant_05": false
+      },
+      {
+        "pair": "qna_plus_vs_qna",
+        "hypothesis": "RQA amplifica la se\u00f1al cu\u00e1ntica",
+        "delta_auc": -0.32067260138476755,
+        "p_value": 0.009,
+        "significant_05": true
+      },
+      {
+        "pair": "qna_plus_vs_classical",
+        "hypothesis": "QNA+RQA > cl\u00e1sico puro",
+        "delta_auc": -0.28862512363996035,
+        "p_value": 0.01,
+        "significant_05": true
+      },
+      {
+        "pair": "full_vs_classical",
+        "hypothesis": "Sistema completo > baseline",
+        "delta_auc": -0.09554896142433233,
+        "p_value": 0.413,
+        "significant_05": false
+      }
+    ]
+  },
+  "config": {
+    "n_bootstrap": 1000,
+    "n_perm": 1000,
+    "qrc_tau": 0.3,
+    "qrc_n_total": 8,
+    "qrc_c_grid": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ]
+  }
+}
